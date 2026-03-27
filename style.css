@@ -1,0 +1,165 @@
+/* Border box declaration 
+https://www.paulirish.com/2012/box-sizing-border-box-ftw/ */
+html {
+  box-sizing: border-box;
+}
+/* inherit border-box on all elements in the universe and before and after
+ */
+*, 
+*:before, 
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+	font-family: Arial, Geneva, sans-serif;
+	background-color: #292828;
+	color: #fff;
+
+}
+a {
+	color: #2772B0;
+}
+.wrapper {
+	width: 100%;
+	max-width: 1200px;
+	margin-left: auto;
+	margin-right: auto;
+	float: none;
+	background-color: #292828;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+}
+
+h1, h2 {
+	text-align: center;
+}
+div img {
+	width: 100%;
+	/* max-width: 225px;  */
+}
+
+/* grid system -- mobile first! */
+/* flex contatiner */
+
+.row {
+	display: grid;
+	margin-bottom: 2rem;
+	gap: 1rem;
+	grid-template-columns: 1fr;
+}
+
+.grid-row {
+	display:grid;
+	gap: 1rem;
+	
+}
+
+
+/* attribute selector to give some margin between columns and apply styles to flex items */
+
+[class*="col-"] {
+	padding: 10px;
+}
+
+
+
+
+
+[class*="col-"] img {
+	width: 100%;
+
+}
+/* Add background colors to see how much space each column is taking */
+
+.col-2 ul, .col-4 ul {
+    width: fit-content;
+    margin: 1rem auto;
+}
+
+.col-1 {
+	grid-column: 1/2;
+	background-color: #631106;
+}
+.col-1 a {
+	color: #fff;
+}
+
+
+.col-2 {
+	justify-content: center;
+	text-align: center;
+	background-color: #333;
+}
+
+.col-3 {
+	background-color: #31cf1c;
+}
+
+.col-4 {
+	text-align: center;
+	background-color: #333;
+}
+
+.col-5 {
+	background-color: #333;
+	margin-left: 0%;
+
+}
+
+.col-6 {
+		background-color: #333;
+		min-height: 800px;
+	}
+
+
+
+/* Tablet Landscape Screen Sizes */
+@media only screen and (min-width: 480px) {
+	.row {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.col-1, .col-2 {
+		grid-column: span 1;
+	}
+	/* Classic Metal row: make Death (.col-1), Testament (.col-2), and Helloween (.col-1) each span both columns in tablet view */
+	.row[style*="wrap-reverse"] .col-1,
+	.row[style*="wrap-reverse"] .col-2 {
+		grid-column: span 2;
+	}
+	.col-4 {
+		grid-column: span 2;
+	}
+}
+/* Desktop screen Sizes */
+@media only screen and (min-width: 768px) {
+	.row {
+		grid-template-columns: repeat(4, 1fr);
+	}
+	.col-1 {
+		grid-column: span 1;
+	}
+	.col-2 {
+		grid-column: span 2;
+	}
+	/* Classic Metal row: override so .col-1 (Death), .col-2 (Testament), .col-1 (Helloween) are span 1, 2, 1 */
+	.row[style*="wrap-reverse"] .col-1 {
+		grid-column: span 1;
+	}
+	.row[style*="wrap-reverse"] .col-2 {
+		grid-column: span 2;
+	}
+	.col-3 {
+		grid-column: span 3;
+	}
+	.col-4 {
+		grid-column: span 4;
+	}
+	.col-5 {
+		grid-column: 1 / 2;
+	}
+	.col-6 {
+		grid-column: span 1;
+	}
+
+}
